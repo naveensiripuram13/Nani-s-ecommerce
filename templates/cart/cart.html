@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Your Cart</h3>
+{% if cart.items.all %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Quantity</th>
+      <th>Price</th>
+      <th>Subtotal</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in cart.items.all %}
+    <tr>
+      <td>{{ item.product.name }}{% if item.size %} <span class="badge bg-light text-dark">{{ item.size }}</span>{% endif %}</td>
+      <td>
+        <form method="post" action="{% url 'cart:update' item.id %}">
+          {% csrf_token %}
+          <input type="number" min="0" name="quantity" value="{{ item.quantity }}" style="width:80px">
+          <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+        </form>
+      </td>
+      <td>₹ {{ item.unit_price }}</td>
+      <td>₹ {{ item.subtotal }}</td>
+      <td><a class="btn btn-sm btn-outline-danger" href="{% url 'cart:remove' item.id %}">Remove</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="d-flex justify-content-between">
+  <a class="btn btn-outline-secondary" href="{% url 'cart:clear' %}">Clear Cart</a>
+  <div>
+    <strong>Total: ₹ {{ cart.total_amount }}</strong>
+    <a class="btn btn-success ms-2" href="{% url 'orders:checkout' %}">Checkout</a>
+  </div>
+ </div>
+{% else %}
+  <p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
+
+
+

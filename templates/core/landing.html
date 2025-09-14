@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="hero-auth">
+  <div class="text-center text-white">
+    <h1 style="font-weight:800;font-size:2.25rem;margin:0 0 1rem 0;">Welcome to nani's ecommerce</h1>
+    <div class="d-flex justify-content-center gap-3">
+      <a class="btn btn-green" href="{% url 'accounts:login' %}">Login</a>
+      <a class="btn btn-orange" href="{% url 'accounts:register' %}">Register</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

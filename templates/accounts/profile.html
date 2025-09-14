@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Profile</h5>
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+        <p><strong>Email:</strong> {{ request.user.email }}</p>
+        <p><strong>Mobile:</strong> {{ request.user.mobile_number }}</p>
+        <p><strong>Gender:</strong> {{ request.user.gender }}</p>
+        <p><strong>Address:</strong> {{ request.user.address }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Previous Orders</h5>
+        {% if orders %}
+          <ul class="list-group">
+            {% for order in orders %}
+              <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <strong>#{{ order.id }}</strong> - {{ order.created_at|date:'Y-m-d H:i' }} - {{ order.get_status_display }}
+                    <div class="small text-muted">Total: ₹ {{ order.total }}</div>
+                  </div>
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'orders:success' order.id %}">View</a>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No previous orders.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Wishlist</h3>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  {% for product in wishlist.products.all %}
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title"><a href="{% url 'catalog:product_detail' slug=product.slug %}">{{ product.name }}</a></h5>
+          <p class="card-text">₹ {{ product.price }}</p>
+          <a class="btn btn-outline-danger" href="{% url 'catalog:remove_from_wishlist' slug=product.slug %}">Remove</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>Your wishlist is empty.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+
+
+

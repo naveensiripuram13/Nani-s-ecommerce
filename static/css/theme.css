@@ -1,0 +1,83 @@
+:root {
+  --brand-blue: #0d6efd;
+  --brand-orange: #ff7f00;
+  --brand-green: #28a745;
+  --brand-red: #dc3545;
+  --brand-yellow: #ffc107;
+}
+
+/* Layout helpers */
+.hero-auth {
+  min-height: 100vh;
+  /* First layer is the gradient (always works). Second layer tries to load optional image. */
+  background: linear-gradient(135deg, var(--brand-blue) 0%, #3f8cff 100%), url('/static/img/d1.jpg');
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background-size: cover;
+  background-position: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+}
+
+.auth-card .form-control {
+  background: #fff;
+}
+
+/* Buttons in specified colors */
+.btn-green { background-color: var(--brand-green); color: #fff; }
+.btn-green:hover { filter: brightness(0.95); color: #fff; }
+
+.btn-orange { background-color: var(--brand-orange); color: #fff; }
+.btn-orange:hover { filter: brightness(0.95); color: #fff; }
+
+.btn-blue { background-color: var(--brand-blue); color: #fff; }
+.btn-blue:hover { filter: brightness(0.95); color: #fff; }
+
+.btn-red { background-color: var(--brand-red); color: #fff; }
+.btn-red:hover { filter: brightness(0.95); color: #fff; }
+
+.btn-yellow { background-color: var(--brand-yellow); color: #212529; }
+.btn-yellow:hover { filter: brightness(0.95); color: #212529; }
+
+/* Shop header & categories */
+.shop-topbar {
+  background-color: var(--brand-blue);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-bottom: 4px solid var(--brand-orange);
+  background-size: cover;
+  background-position: center;
+}
+
+.category-pill {
+  border-radius: 999px;
+  border: 1px solid #dee2e6;
+}
+.category-pill.active,
+.category-pill:hover { background-color: var(--brand-orange); color: #fff; border-color: var(--brand-orange); }
+
+/* Product cards */
+.product-card { border: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border-radius: 14px; }
+.product-img-ph { background: #f1f3f5; aspect-ratio: 1/1; border-radius: 12px; display: grid; place-items: center; color: #adb5bd; font-size: 0.9rem; }
+.product-price { font-weight: 600; }
+.heart-btn { border-color: #f1a3ad; color: #d6336c; }
+.heart-btn:hover { background-color: #ffe3e9; border-color: #ffa1b1; color: #d6336c; }
+
+
+/* Scrolling marquee for landing title */
+.marquee { width: 60%; white-space: nowrap; overflow: hidden; position: relative; }
+.marquee { animation: scroll-left 12s linear infinite; }
+@keyframes scroll-left {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+

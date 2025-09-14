@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>All Orders</h4>
+<ul class="list-group">
+  {% for o in orders %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span>#{{ o.id }} by {{ o.user.username }} - {{ o.get_status_display }} - {{ o.created_at|date:'Y-m-d H:i' }}</span>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'orders:success' o.id %}">View</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No orders</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+
+
+
+

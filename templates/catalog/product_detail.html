@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>{{ product.name }}</h3>
+    <p class="text-muted">₹ {{ product.price }}</p>
+    <p>{{ product.description }}</p>
+    <div class="d-flex gap-2">
+      {% if product.stock > 0 %}
+        <form method="post" action="{% url 'cart:add' slug=product.slug %}">
+          {% csrf_token %}
+          {% if product.requires_size %}
+            <select name="size" class="form-select d-inline-block" style="width:auto" required>
+              <option value="">Select size</option>
+              {% for opt in product.size_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+              {% endfor %}
+            </select>
+          {% endif %}
+          <button class="btn btn-primary" type="submit">Add to Cart</button>
+        </form>
+      {% else %}
+        <button class="btn btn-secondary" disabled>Out of Stock</button>
+      {% endif %}
+      <a href="{% url 'catalog:toggle_like' slug=product.slug %}" class="btn btn-outline-danger">{% if liked %}♥ Liked{% else %}♡ Like{% endif %}</a>
+      {% if request.user.is_authenticated %}
+        {% if in_wishlist %}
+          <a href="{% url 'catalog:remove_from_wishlist' slug=product.slug %}" class="btn btn-warning">Remove from Wishlist</a>
+        {% else %}
+          <a href="{% url 'catalog:add_to_wishlist' slug=product.slug %}" class="btn btn-success">Add to Wishlist</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-4">
+    {% with img=product.images.first %}
+      {% if img %}
+        <img src="{{ img.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+      {% else %}
+        <div class="product-img-ph w-100">No image</div>
+      {% endif %}
+    {% endwith %}
+  </div>
+</div>
+{% endblock %}
+
+

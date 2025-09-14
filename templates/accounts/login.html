@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="hero-auth">
+  <div class="card auth-card">
+    <div class="card-body p-4">
+      <h4 class="mb-3 text-center">Welcome to NANI eCommerce</h4>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-control" name="username" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-green w-100 mb-2">Login</button>
+        <div class="d-flex justify-content-between">
+          <a class="btn btn-orange" href="{% url 'accounts:register' %}">Register</a>
+          <a class="btn btn-red" href="{% url 'accounts:forgot_password' %}">Forgot password?</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
